@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מבוך הגחלת</title>
 <meta name="claude:search" content="A Hebrew first-person 3D dungeon crawler for one player with fifth-edition tabletop RPG rules. The player rolls a hero, explores four torch-lit floors on a grid, fights turn-based battles with initiative, spells and death saves, and meets a red dragon at the end. Realistic stone vaults, flickering torchlight with shadows, sculpted monsters, echoing sound. Also known as: D&amp;D-style game, dungeon RPG, blobber.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#3b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מבוך הגחלת">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Suez+One&display=swap">
 <style>
 :root{color-scheme:dark;--wine:#3b1020;--deep:#1d070f;--bone:#f3e7cd;--dim:#cdb4a6;--jade:#4fd8bd;--blood:#e2493f;--line:#6d2a3c}
@@ -115,7 +121,7 @@ button.go:hover:not(:disabled){background:#7deed6}
 .li button{min-height:36px;padding:2px 12px}.p{color:var(--jade);font-weight:800}
 </style>
 <div id="modal" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="three.min.js"></script>
 <script src="models.js"></script>
 <script>
 {
@@ -788,6 +794,8 @@ else V.load(p=>$('bNew').textContent=`טוען את המבוך… ${Math.round(p
  if(hot&&hot.snapshot)hot.snapshot(()=>({save:safe,on:!!S&&!$('panel').hidden}));if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data)}).catch(e=>{console.error(e);$('title').querySelector('p').textContent='קובצי המשחק לא נטענו. הקובץ models.js והתיקייה art צריכים להיות ליד הדף.';$('bNew').textContent='לא נטען'})
 window.emberMaze={G,V,start,known,cast,attack,A,move,turn,interact,act,fight,enter,gen,los,adj,cheb,path,autosave,shortRest,longRest,levelUps,load,solid,setTarget:m=>target=m,mk,CLS,RACE,MON,SP,get S(){return S},get M(){return M},get H(){return H},get C(){return C},get target(){return target},foes,K,DX,DY,ui};
 }
+/* התקנה כאפליקציה: רק באתר עצמו */
+if('serviceWorker' in navigator&&/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
